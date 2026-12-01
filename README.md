@@ -2,7 +2,7 @@
 # Le chemin de la réflexion
 
 **Le chemin de la réflexion** est un jeu de plateforme rétro inspiré des jeux anciens comme Sonic ou Mario.  
-Il est créé à partir du projet **Archive Sensible**, un site personnel réunissant des références de culture, d’art contemporain, de cinéma, de théorie et de culture numérique.
+Il est créé à partir du projet **Archive Sensible**, un site personnel réunissant des références de culture, d’art contemporain, de cinéma, de théorie et de culture numérique. Il regroupe des œuvres qui ont attisé ma curiosité et qui ont fait grandir une réflexion en moi qui me suit au quotidien.
 
 Le joueur traverse sept niveaux courts. Dans chacun, il doit avancer, sauter, éviter des ennemis et des pièges, puis atteindre la porte de fin. À la fin de chaque niveau, une fiche présente une œuvre ou un projet issu d’*Archive Sensible*.
 
