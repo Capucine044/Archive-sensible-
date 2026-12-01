@@ -709,3 +709,48 @@ function bindTouchButton(button, action) {
   button.addEventListener("mouseup", () => {
     releaseButton(button, action);
   });
+
+  button.addEventListener("mouseleave", () => {
+    releaseButton(button, action);
+  });
+}
+
+bindTouchButton(leftButton, value => {
+  keys.left = value;
+});
+
+bindTouchButton(rightButton, value => {
+  keys.right = value;
+});
+
+bindTouchButton(jumpButton, value => {
+  keys.jump = value;
+  keys.up = value;
+});
+
+nextLevelButton.addEventListener("click", () => {
+  projectModal.hidden = true;
+
+  if (currentLevel < levels.length - 1) {
+    currentLevel++;
+    loadLevel(currentLevel);
+  } else {
+    winScreen.hidden = false;
+  }
+});
+
+restartButton.addEventListener("click", () => {
+  restartCurrentLevel();
+});
+
+restartGameButton.addEventListener("click", () => {
+  winScreen.hidden = true;
+  restartGame();
+});
+
+restartGameButtonTop.addEventListener("click", () => {
+  restartGame();
+});
+
+loadLevel(currentLevel);
+gameLoop();
