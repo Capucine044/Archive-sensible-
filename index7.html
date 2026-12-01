@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le chemin de la réflexion — Archives sensibles</title>
+  <link rel="stylesheet" href="styles7.css">
+</head>
+<body>
+
+  <header class="game-header">
+    <p class="game-subtitle">Archives sensibles</p>
+    <h1 class="game-title">Le chemin de la réflexion</h1>
+
+    <div class="rules">
+      <p class="rules-title">Comment jouer</p>
+
+      <div class="rules-grid">
+        <div class="rule">
+          <h3>Sur ordinateur</h3>
+          <p>
+            Utilise les flèches <span>←</span> et <span>→</span>,
+            ou les touches <span>Q</span> et <span>D</span>,
+            pour te déplacer.
+          </p>
+          <p>
+            Appuie sur <span>Espace</span> ou sur la flèche du haut
+            pour sauter.
+          </p>
+        </div>
+
+        <div class="rule">
+          <h3>Sur téléphone ou tablette</h3>
+          <p>
+            Utilise les boutons <span>←</span> et <span>→</span>
+            pour te déplacer.
+          </p>
+          <p>
+            Appuie sur <span>SAUT</span> pour sauter. Évite les ennemis
+            et les pics, puis atteins la porte de fin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-wrapper">
+    <div class="hud">
+      <span id="levelLabel">Niveau 1</span>
+    </div>
+
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <div class="touch-controls">
+      <button class="touch-button" id="leftButton" aria-label="Aller à gauche">←</button>
+      <button class="touch-button" id="jumpButton" aria-label="Sauter">SAUT</button>
+      <button class="touch-button" id="rightButton" aria-label="Aller à droite">→</button>
+    </div>
+
+    <div class="game-buttons">
+      <button id="restartButton">Recommencer le niveau</button>
+      <button id="restartGameButtonTop">Recommencer depuis le début</button>
+    </div>
+  </main>
+
+  <!-- Fenêtre de fin de niveau -->
+  <section id="projectModal" class="project-modal" hidden>
+    <div class="project-card">
+      <p class="project-number" id="projectNumber">Projet 01</p>
+      <h2 id="projectTitle">Rhythm 0</h2>
+      <p class="project-artist" id="projectArtist">Marina Abramović — 1974</p>
+
+      <div class="project-image">
+        <img id="projectImage" src="" alt="">
+      </div>
+
+      <p id="projectText"></p>
+
+      <button id="nextLevelButton">Niveau suivant</button>
+    </div>
+  </section>
+
+  <!-- Écran de victoire -->
+  <section id="winScreen" class="win-screen" hidden>
+    <div class="win-card">
+      <h2>Archive traversée</h2>
+
+      <p>
+        Tu as traversé les sept niveaux. Corps, lumière, code, cyborg, réseau,
+        malaise et jeu : l’archive ne conserve pas seulement, elle transforme.
+      </p>
+
+      <div class="project-links">
+        <h3>Pour aller plus loin</h3>
+        <ul id="projectLinksList"></ul>
+      </div>
+
+      <button id="restartGameButton">Rejouer depuis le début</button>
+    </div>
+  </section>
+
+  <script src="script7.js"></script>
+</body>
+</html>
