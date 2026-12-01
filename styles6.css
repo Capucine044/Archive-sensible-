@@ -36,6 +36,10 @@ body {
   overflow-x: hidden;
 }
 
+/* =========================
+   Titre et règles
+========================= */
+
 .game-header {
   width: min(960px, 100%);
   text-align: center;
@@ -97,6 +101,10 @@ body {
   font-weight: bold;
 }
 
+/* =========================
+   Jeu
+========================= */
+
 .game-wrapper {
   width: min(960px, 100%);
 }
@@ -125,6 +133,10 @@ canvas {
   background: #07070d;
   touch-action: none;
 }
+
+/* =========================
+   Commandes tactiles
+========================= */
 
 .touch-controls {
   display: none;
@@ -157,6 +169,10 @@ canvas {
   color: var(--black);
 }
 
+/* =========================
+   Boutons
+========================= */
+
 .game-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -175,7 +191,9 @@ button {
   letter-spacing: 0.1rem;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 button:hover,
@@ -188,6 +206,10 @@ button:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
+
+/* =========================
+   Fenêtre de projet
+========================= */
 
 .project-modal,
 .win-screen {
@@ -263,6 +285,10 @@ button:focus-visible {
   display: none !important;
 }
 
+/* =========================
+   Responsive
+========================= */
+
 @media (min-width: 720px) {
   body {
     padding: 2rem 1rem 4rem;
@@ -278,7 +304,7 @@ button:focus-visible {
   }
 }
 
-/* Commandes tactiles visibles sur mobile et tablette */
+/* Commandes tactiles pour téléphone et tablette */
 @media (hover: none) and (pointer: coarse) {
   .touch-controls {
     display: flex;
@@ -289,7 +315,20 @@ button:focus-visible {
   .touch-controls {
     display: flex;
   }
+
+  .game-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
 }
+
+/* =========================
+   Accessibilité
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   * {
