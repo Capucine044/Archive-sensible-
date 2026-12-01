@@ -1,174 +1,263 @@
-# Technique — Archive Sensible
+# Documentation technique  
+## Le chemin de la réflexion
 
-**Archive Sensible** est un site web statique réalisé avec HTML, CSS et
-JavaScript. Il ne nécessite pas de base de données, de serveur applicatif ni
-de compte utilisateur.
+## Présentation
 
-Le site est publié avec GitHub Pages et mis à jour automatiquement à chaque
-push sur la branche `main`.
+Le projet est un jeu de plateforme en 2D réalisé avec HTML, CSS et JavaScript.  
+Il utilise l’élément HTML `<canvas>` pour afficher le jeu et le personnage.
 
-## Architecture générale
+Le jeu comprend :
 
-```mermaid
-flowchart TD
-    A[Visiteur] --> B[Navigateur]
-    B --> C[index3.html]
-    C --> D[styles3.css]
-    C --> E[script3.js]
-    C --> F[images/]
-    C --> G[videos/]
-    E --> H[Animations au scroll]
-    E --> I[QCM]
-    E --> J[Spoiler]
-    E --> K[Messages d’archive]
-```
+- Sept niveaux.
+- Un personnage jouable.
+- Des plateformes.
+- Des ennemis mobiles.
+- Des pics.
+- Une porte de fin.
+- Des fiches de présentation d’œuvres.
+- Des commandes clavier et tactiles.
+- Une interface responsive.
 
-## Fichiers principaux
+## Fichiers du projet
 
 | Fichier | Rôle |
 |---|---|
-| `index3.html` | Structure du site, sections, œuvres, QCM et spoiler |
-| `styles3.css` | Mise en page, responsive, couleurs, animations et accessibilité |
-| `script3.js` | Apparitions au scroll, QCM, spoiler et messages |
-| `images/` | Images utilisées dans les différentes sections |
-| `videos/` | Vidéos éventuelles intégrées au site |
-| `.github/workflows/deploy.yml` | Déploiement automatique vers GitHub Pages |
+| `index.html` | Structure de la page, du jeu, des boutons et des fenêtres |
+| `styles.css` | Design, couleurs, responsive et commandes tactiles |
+| `script.js` | Logique du jeu, niveaux, collisions, affichage et interactions |
+| `images/` | Dossier contenant les images des œuvres |
 
-## Fonctionnement du scrollytelling
+## Structure HTML
 
-Le JavaScript observe les éléments présents dans la page. Lorsqu’un élément
-entre dans la zone visible du navigateur, la classe `visible` lui est ajoutée.
-Le CSS déclenche alors son apparition progressive.
+Le fichier `index.html` contient :
 
-```mermaid
-sequenceDiagram
-    actor Visiteur
-    participant Navigateur
-    participant JavaScript
-    participant CSS
+- Un en-tête avec le titre du jeu et les règles.
+- Un HUD affichant le niveau actuel.
+- Un canvas de jeu de 960 pixels sur 540 pixels.
+- Trois boutons tactiles : gauche, saut et droite.
+- Deux boutons de redémarrage.
+- Une fenêtre de fin de niveau.
+- Un écran de victoire final.
 
-    Visiteur->>Navigateur: Fait défiler la page
-    Navigateur->>JavaScript: Événement scroll
-    JavaScript->>JavaScript: IntersectionObserver vérifie les éléments
-    alt Élément visible
-        JavaScript->>CSS: Ajoute la classe visible
-        CSS-->>Visiteur: Apparition de l’élément
-    else Élément non visible
-        JavaScript->>JavaScript: Attend que l’élément entre dans le viewport
-    end
+## Structure CSS
+
+Le fichier `styles.css` utilise des variables CSS pour définir la palette du jeu :
+
+```css
+--black
+--dark
+--white
+--grey
+--red
+--pink
+--mint
+--water
+--neon-green
+--neon-purple
+--rose
+--focus
 ```
 
-## QCM
+Le design reprend une direction artistique sombre, pixelisée et monospace, inspirée des jeux rétro.
 
-Chaque QCM possède un attribut `data-answer` qui contient la bonne réponse.
-Lorsque le visiteur clique sur une option, le script compare la valeur choisie
-avec la bonne réponse.
+Le jeu est responsive grâce à :
 
-```mermaid
-flowchart TD
-    A[Visiteur clique sur une option] --> B[Lecture de data-value]
-    B --> C[Comparaison avec data-answer]
-    C --> D{Réponse correcte ?}
-    D -->|Oui| E[Option marquée correcte]
-    D -->|Non| F[Option marquée fausse]
-    E --> G[Affichage du retour]
-    F --> G
+- `width: min(960px, 100%)`.
+- Une largeur de canvas adaptée à l’écran.
+- Des media queries pour les petits écrans.
+- L’affichage des boutons tactiles sur téléphone et tablette.
+
+Les images des œuvres utilisent :
+
+```css
+object-fit: contain;
 ```
 
-## Spoiler
+Cela permet d’afficher les images en entier, sans les recadrer ni les déformer.
 
-La section *The Curse* utilise un bouton pour révéler un texte sensible. Après
-un délai, le texte reçoit une classe d’animation qui le fait monter et
-disparaître.
+## Structure JavaScript
 
-```mermaid
-sequenceDiagram
-    actor Visiteur
-    participant Bouton
-    participant JavaScript
-    participant Texte
+Le fichier `script.js` contient plusieurs parties principales.
 
-    Visiteur->>Bouton: Clique sur « Alerte spoiler »
-    Bouton->>JavaScript: Clic détecté
-    JavaScript->>Texte: Retire hidden
-    Texte-->>Visiteur: Affiche le spoiler
-    JavaScript->>JavaScript: Attend 7 secondes
-    JavaScript->>Texte: Ajoute fly-away
-    Texte-->>Visiteur: Le texte s’envole puis disparaît
+### Constantes du jeu
+
+```js
+const GRAVITY = 0.65;
+const MOVE_SPEED = 4.2;
+const JUMP_FORCE = -12.5;
 ```
 
-## Responsive design
+- `GRAVITY` contrôle la vitesse de chute.
+- `MOVE_SPEED` contrôle la vitesse de déplacement.
+- `JUMP_FORCE` contrôle la puissance du saut.
 
-Le site utilise une mise en page flexible, des unités relatives et des media
-queries. Les œuvres passent d’une colonne sur téléphone à deux colonnes sur
-écran plus large.
+### Personnage
 
-```mermaid
-flowchart TD
-    A[Largeur de l’écran] --> B{Écran inférieur à 820 px ?}
-    B -->|Oui| C[Une colonne]
-    B -->|Non| D[Deux colonnes]
-    C --> E[Images et textes empilés]
-    D --> F[Image et texte côte à côte]
-    E --> G[Site lisible sur téléphone]
-    F --> G
+Le personnage est représenté par l’objet `player` :
+
+```js
+const player = {
+  x: 40,
+  y: 420,
+  w: 28,
+  h: 42,
+  vx: 0,
+  vy: 0,
+  onGround: false,
+  facing: 1
+};
 ```
 
-## Accessibilité
+- `x` et `y` sont sa position.
+- `w` et `h` sont sa largeur et sa hauteur.
+- `vx` et `vy` sont ses vitesses horizontale et verticale.
+- `onGround` indique s’il touche une plateforme.
+- `facing` indique sa direction.
 
-Le site applique plusieurs principes d’accessibilité :
+### Niveaux
 
-- Contraste renforcé entre le texte et le fond.
-- `alt` sur les images.
-- `aria-live` sur les retours des QCM.
-- `aria-modal` sur les éventuelles fenêtres de dialogue.
-- Contour de focus visible pour la navigation au clavier.
-- Respect de `prefers-reduced-motion`.
+Les niveaux sont stockés dans le tableau `levels`.
 
-```mermaid
-flowchart TD
-    A[Visiteur] --> B{Préfère moins d’animations ?}
-    B -->|Oui| C[prefers-reduced-motion activé]
-    C --> D[Animations fortement réduites]
-    B -->|Non| E[Animations normales]
-    D --> F[Site plus confortable]
-    E --> F
-```
+Chaque niveau contient :
 
-## Déploiement
-
-Le déploiement est réalisé avec GitHub Actions. Lors d’un push sur `main`, le
-workflow copie les fichiers HTML, CSS, JavaScript et médias dans un dossier
-`site`, puis le publie sur GitHub Pages.
-
-```mermaid
-flowchart TD
-    A[git push vers main] --> B[GitHub Actions démarre]
-    B --> C[Checkout du dépôt]
-    C --> D[Création du dossier site]
-    D --> E[Copie des HTML, CSS, JS et médias]
-    E --> F[Upload de l’artifact]
-    F --> G[GitHub Pages déploie le site]
-    G --> H[Site accessible en ligne]
-```
-
-## Ajouter une image
-
-Pour ajouter une image, place le fichier dans le dossier `images/`, puis
-insère une balise `<img>` dans `index3.html`.
-
-```mermaid
-flowchart LR
-    A[Image ajoutée dans images/] --> B[Balise img dans index3.html]
-    B --> C[src="images/nom-du-fichier.png"]
-    C --> D[Image affichée sur GitHub Pages]
-```
+- Un thème visuel.
+- Des plateformes.
+- Des ennemis.
+- Des pics.
+- Une porte de fin.
 
 Exemple :
 
-```html
-<img
-  src="images/batter.png"
-  alt="Le Batteur, personnage principal du jeu OFF"
-/>
+```js
+{
+  theme: "corps",
+  platforms: [],
+  enemies: [],
+  spikes: [],
+  goal: {}
+}
 ```
+
+### Œuvres
+
+Les œuvres sont stockées dans le tableau `projects`.
+
+Chaque œuvre contient :
+
+- Un numéro.
+- Un titre.
+- Un artiste.
+- Une image.
+- Une description.
+- Un thème visuel.
+- Un type d’ennemi.
+
+Exemple :
+
+```js
+{
+  number: "Projet 01",
+  title: "Rhythm 0",
+  artist: "Marina Abramović — 1974",
+  image: "images/rhythm0.jpg",
+  text: "Description de l’œuvre.",
+  theme: "corps",
+  enemy: "weapon"
+}
+```
+
+### Couleurs des niveaux
+
+Les couleurs sont définies dans l’objet `themeColors` :
+
+```js
+const themeColors = {
+  corps: {
+    sky: "#2a0a12",
+    ground: "#7a1626",
+    accent: "#ff4d6a"
+  }
+};
+```
+
+- `sky` : couleur du fond.
+- `ground` : couleur des plateformes.
+- `accent` : couleur principale du niveau.
+
+### Collisions
+
+La fonction `rectCollide(a, b)` vérifie si deux rectangles se touchent.
+
+Elle est utilisée pour :
+
+- Les collisions entre le joueur et les plateformes.
+- Les collisions entre le joueur et les ennemis.
+- Les collisions entre le joueur et les pics.
+- La détection de la porte de fin.
+
+### Ennemis
+
+Les ennemis se déplacent entre une position minimale et une position maximale.
+
+```js
+enemy.currentX += enemy.speed * enemy.direction;
+```
+
+Lorsqu’ils atteignent une limite, ils changent de direction.
+
+Chaque ennemi est dessiné selon le type défini dans l’œuvre du niveau :
+
+- `weapon` : pistolet.
+- `flower` : fleur.
+- `tree` : arbre.
+- `computer` : ordinateur.
+- `robot` : tête de robot.
+- `ghostComputer` : ordinateur hanté.
+- `baseball` : balle de baseball.
+
+### Commandes clavier
+
+Les événements `keydown` et `keyup` permettent de détecter les touches pressées et relâchées.
+
+Touches utilisées :
+
+- `←` ou `Q` : aller à gauche.
+- `→` ou `D` : aller à droite.
+- `↑` ou `Espace` : sauter.
+
+### Commandes tactiles
+
+Les boutons tactiles utilisent plusieurs événements :
+
+- `touchstart`
+- `touchend`
+- `touchcancel`
+- `mousedown`
+- `mouseup`
+- `mouseleave`
+
+Cela permet de jouer aussi bien sur téléphone, tablette et ordinateur.
+
+### Redémarrage
+
+- `restartCurrentLevel()` relance le niveau courant.
+- `restartGame()` renvoie au niveau 1.
+- `loseLife()` relance le niveau courant lorsqu’un obstacle est touché.
+
+## Images
+
+Les images doivent être placées dans un dossier nommé `images`.
+
+Les noms attendus sont :
+
+```text
+images/rhythm0.jpg
+images/ever-is-over-all.jpg
+images/pixel-forest.jpg
+images/madotsuki.jpg
+images/cyborg.jpg
+images/pulse.jpg
+images/off.jpg
+```
+
+Si une image utilise une autre extension, par exemple `.png`, il faut modifier le chemin dans `script.js`.
