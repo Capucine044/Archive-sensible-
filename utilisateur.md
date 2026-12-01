@@ -1,119 +1,71 @@
-# Utilisateur — Archive Sensible
+# Guide utilisateur  
+## Le chemin de la réflexion
 
-Cette documentation décrit comment un visiteur utilise le site
-**Archive Sensible**.
+Bienvenue dans **Le chemin de la réflexion**, un jeu de plateforme inspiré des jeux rétro.
 
-Le site est conçu comme une expérience de lecture sensible : le visiteur fait
-défiler, observe, clique sur certains éléments et découvre progressivement les
-références présentées.
+Ton objectif est de traverser sept niveaux. Dans chaque niveau, tu dois éviter les ennemis et les pics, puis atteindre la porte de fin.
 
-## Profil du visiteur
+À la fin de chaque niveau, une fiche apparaît pour te présenter une œuvre issue du projet *Archive Sensible*, un projet réunissant des oeuvres inspirantes et qui ont attisé ma curiosité personnelle.
 
-Le visiteur peut être :
+## Comment jouer sur ordinateur
 
-- Un enseignant qui découvre le projet.
-- Un camarade qui consulte les références.
-- Une personne intéressée par l’art contemporain, la culture numérique ou
-  la pop culture.
-- Un visiteur sur ordinateur ou sur téléphone.
+### Se déplacer
 
-## Parcours utilisateur
+Tu peux utiliser :
 
-```mermaid
-flowchart TD
-    A[Le visiteur ouvre le site] --> B[Il lit la présentation]
-    B --> C[Il fait défiler la page]
-    C --> D{Il atteint une œuvre}
-    D --> E[Il lit le texte de présentation]
-    E --> F{L’œuvre contient-elle une interaction ?}
-    F -->|Oui| G[Il clique ou répond au QCM]
-    F -->|Non| H[Il continue à défiler]
-    G --> H
-    H --> I[Il découvre la section suivante]
-    I --> J[Il atteint la conclusion]
-```
+- La flèche gauche `←` pour aller à gauche.
+- La flèche droite `→` pour aller à droite.
+- La touche `Q` pour aller à gauche.
+- La touche `D` pour aller à droite.
 
-## Interactions disponibles
+### Sauter
 
-### Défilement
+Tu peux utiliser :
 
-Le défilement déclenche l’apparition progressive des œuvres, des textes et
-des éléments graphiques.
+- La touche `Espace`.
+- La flèche du haut `↑`.
 
-```mermaid
-sequenceDiagram
-    actor Visiteur
-    participant Page
-    participant Contenu
+## Comment jouer sur téléphone ou tablette
 
-    Visiteur->>Page: Fait défiler
-    Page->>Contenu: Vérifie la position de l’élément
-    Contenu-->>Page: Élément visible
-    Page-->>Visiteur: Apparition progressive du contenu
-```
+Sous le jeu, trois boutons apparaissent :
 
-### QCM
+- `←` pour aller à gauche.
+- `SAUT` pour sauter.
+- `→` pour aller à droite.
 
-Certaines œuvres proposent une question à choix multiples. Le visiteur clique
-sur une réponse, puis le site indique si elle est correcte et révèle la bonne
-réponse.
+Appuie simplement sur les boutons pour contrôler le personnage.
 
-```mermaid
-flowchart TD
-    A[Le visiteur lit la question] --> B[Il choisit une réponse]
-    B --> C{Réponse correcte ?}
-    C -->|Oui| D[La bonne réponse est surlignée]
-    C -->|Non| E[La réponse choisie est marquée comme fausse]
-    D --> F[Un retour est affiché]
-    E --> F
-```
+## Règles du jeu
 
-### Alerte spoiler
+- Tu dois atteindre la porte de fin de chaque niveau.
+- Évite les ennemis mobiles.
+- Évite les pics.
+- Si tu touches un ennemi, un pic ou si tu tombes, tu recommences le niveau.
+- Lorsque tu atteins la porte, une fiche présente l’œuvre du niveau.
+- Après le septième niveau, un écran final récapitule les œuvres traversées.
 
-Dans la section *The Curse*, le visiteur peut choisir de révéler la fin de la
-série. Après quelques secondes, le texte révélé s’envole vers le haut et
-disparaît.
+## Les niveaux
 
-```mermaid
-sequenceDiagram
-    actor Visiteur
-    participant Bouton
-    participant Texte
+| Niveau | Œuvre | Ennemi |
+|---|---|---|
+| 1 | *Rhythm 0* — Marina Abramović | Pistolet |
+| 2 | *Ever Is Over All* — Pipilotti Rist | Fleur |
+| 3 | *Pixel Forest* — Pipilotti Rist | Arbre |
+| 4 | *Madotsuki the Dreamer* — Ismäel Joffroy Chandoutis | Ordinateur |
+| 5 | *Manifeste cyborg* — Donna Haraway | Tête de robot |
+| 6 | *Pulse* — Kiyoshi Kurosawa | Ordinateur hanté |
+| 7 | *OFF* — Mortis Ghost | Balle de baseball |
 
-    Visiteur->>Bouton: Clique sur « Alerte spoiler »
-    Bouton->>Texte: Révèle la fin de la série
-    Texte-->>Visiteur: Affiche le texte
-    Note over Texte: Après quelques secondes
-    Texte->>Texte: S’envole vers le haut
-    Texte-->>Visiteur: Le texte disparaît
-```
+## Boutons disponibles
 
-## Accessibilité
+- **Recommencer le niveau** : relance uniquement le niveau dans lequel tu te trouves.
+- **Recommencer depuis le début** : te renvoie au niveau 1.
+- **Niveau suivant** : apparaît après avoir terminé un niveau.
+- **Rejouer depuis le début** : apparaît à la fin du jeu.
 
-Le site cherche à rester lisible et utilisable par le plus grand nombre.
+## Conseils
 
-- Les textes ont un contraste renforcé.
-- Les éléments interactifs ont un contour de focus visible.
-- Les images possèdent une description alternative.
-- Les QCM annoncent leur résultat.
-
-```mermaid
-flowchart TD
-    A[Visiteur] --> B{Utilise un clavier ?}
-    B -->|Oui| C[Navigation avec Tab]
-    C --> D[Contour jaune visible]
-    B -->|Non| E[Navigation à la souris ou au tactile]
-    E --> F[Interactions au clic et au toucher]
-    D --> G[Le site reste utilisable]
-    F --> G
-```
-
-## Ce que le visiteur ne fait pas
-
-Le site n’est pas un jeu avec un score, une victoire ou une défaite.
-
-- Il n’y a pas de compte à créer.
-- Il n’y a pas de bonne ou mauvaise « performance ».
-- Il n’y a pas de récompense à obtenir.
-- Le visiteur peut quitter à tout moment.
-- Chaque section peut être lue indépendamment des autres.
+- Observe le déplacement des ennemis avant de sauter.
+- Attends parfois qu’un ennemi s’éloigne avant d’avancer.
+- Utilise les plateformes pour éviter les pics.
+- La porte de fin est toujours située à droite du niveau.
